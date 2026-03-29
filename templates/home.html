@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Sign Language Translator{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="hero-content">
+        <h1 class="hero-title">Assistive Sign Language Translator</h1>
+        <h2 class="hero-subtitle">For Emergency Care</h2>
+        <p class="hero-description">
+            AI-powered real-time communication system that bridges the gap between 
+            deaf and mute patients and medical staff during emergencies.
+        </p>
+        <a href="{% url 'translator' %}" class="cta-button">Start Translator</a>
+    </div>
+</div>
+
+<section class="features-section">
+    <h2 class="section-title">Key Features</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">📹</div>
+            <h3>Real-Time Recognition</h3>
+            <p>Camera captures hand signs and AI recognizes them instantly</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🔊</div>
+            <h3>Text & Voice Output</h3>
+            <p>Signs are converted to both text and speech for easy understanding</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🔄</div>
+            <h3>Two-Way Communication</h3>
+            <p>Enables full conversation between patient and medical staff</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🌐</div>
+            <h3>Multilingual Support</h3>
+            <p>Supports English, Tamil, and Hindi for diverse hospitals</p>
+        </div>
+        <div class="feature-card emergency-card">
+            <div class="feature-icon">🚨</div>
+            <h3>Emergency Signs</h3>
+            <p>Recognizes critical signs like pain, breathing difficulty, chest pain</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Fast & Accurate</h3>
+            <p>Optimized for speed to reduce treatment delays</p>
+        </div>
+    </div>
+</section>
+
+<section class="stats-section">
+    <div class="stat-item">
+        <span class="stat-number">70M+</span>
+        <span class="stat-label">People use sign language worldwide</span>
+    </div>
+    <div class="stat-item">
+        <span class="stat-number">24/7</span>
+        <span class="stat-label">Available without interpreters</span>
+    </div>
+    <div class="stat-item">
+        <span class="stat-number">3</span>
+        <span class="stat-label">Languages supported</span>
+    </div>
+</section>
+
+<section class="applications-section">
+    <h2 class="section-title">Applications</h2>
+    <div class="applications-grid">
+        <div class="app-item">🏥 Emergency Rooms</div>
+        <div class="app-item">🚑 Ambulances</div>
+        <div class="app-item">🏨 Hospitals & Clinics</div>
+        <div class="app-item">⛺ Disaster Relief Camps</div>
+        <div class="app-item">👴 Elderly Care Centers</div>
+    </div>
+</section>
+{% endblock %}

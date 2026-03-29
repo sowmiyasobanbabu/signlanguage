@@ -1,0 +1,180 @@
+{% extends 'base.html' %}
+
+{% block title %}About - Sign Language Translator{% endblock %}
+
+{% block content %}
+<div class="about-container">
+    <section class="about-hero">
+        <h1>About This Project</h1>
+        <p class="about-subtitle">Assistive Sign Language Translator for Emergency Care</p>
+    </section>
+
+    <section class="about-section">
+        <h2>Problem Statement</h2>
+        <div class="problem-grid">
+            <div class="problem-card">
+                <span class="problem-icon">😔</span>
+                <p>Deaf and mute patients cannot explain pain location, symptoms, or medical history</p>
+            </div>
+            <div class="problem-card">
+                <span class="problem-icon">👨‍⚕️</span>
+                <p>Doctors and nurses cannot understand sign language</p>
+            </div>
+            <div class="problem-card">
+                <span class="problem-icon">⏰</span>
+                <p>Lack of interpreters during emergencies leads to treatment delays</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <h2>Our Solution</h2>
+        <p class="solution-text">
+            An AI-based Assistive Sign Language Translator that recognizes hand signs in real-time, 
+            converts them to text and voice output, and enables two-way communication between 
+            patients and medical staff.
+        </p>
+    </section>
+
+    <section class="about-section">
+        <h2>System Architecture</h2>
+        <div class="architecture-flow">
+            <div class="arch-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h4>Camera Input</h4>
+                    <p>Capture hand gestures using webcam</p>
+                </div>
+            </div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h4>Hand Detection</h4>
+                    <p>MediaPipe detects hand landmarks</p>
+                </div>
+            </div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h4>AI Recognition</h4>
+                    <p>Classify gesture using AI model</p>
+                </div>
+            </div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h4>Text & Speech</h4>
+                    <p>Generate text and voice output</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <h2>Technology Stack</h2>
+        <div class="tech-grid">
+            <div class="tech-item">
+                <strong>Backend:</strong> Python Django
+            </div>
+            <div class="tech-item">
+                <strong>Computer Vision:</strong> OpenCV, MediaPipe
+            </div>
+            <div class="tech-item">
+                <strong>Text-to-Speech:</strong> gTTS
+            </div>
+            <div class="tech-item">
+                <strong>Speech Recognition:</strong> Web Speech API
+            </div>
+            <div class="tech-item">
+                <strong>Frontend:</strong> HTML5, CSS3, JavaScript
+            </div>
+            <div class="tech-item">
+                <strong>Database:</strong> SQLite
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <h2>Supported Signs</h2>
+        <div class="signs-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sign</th>
+                        <th>English</th>
+                        <th>Tamil</th>
+                        <th>Hindi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="emergency-row">
+                        <td>Pain</td>
+                        <td>I am in pain</td>
+                        <td>எனக்கு வலிக்கிறது</td>
+                        <td>मुझे दर्द हो रहा है</td>
+                    </tr>
+                    <tr class="emergency-row">
+                        <td>Chest Pain</td>
+                        <td>I have chest pain</td>
+                        <td>எனக்கு நெஞ்சு வலி</td>
+                        <td>मेरे सीने में दर्द है</td>
+                    </tr>
+                    <tr class="emergency-row">
+                        <td>Breathing</td>
+                        <td>Difficulty breathing</td>
+                        <td>மூச்சு விடுவதில் சிரமம்</td>
+                        <td>सांस लेने में कठिनाई</td>
+                    </tr>
+                    <tr class="emergency-row">
+                        <td>Help</td>
+                        <td>I need help</td>
+                        <td>எனக்கு உதவி வேண்டும்</td>
+                        <td>मुझे मदद चाहिए</td>
+                    </tr>
+                    <tr>
+                        <td>Yes</td>
+                        <td>Yes</td>
+                        <td>ஆம்</td>
+                        <td>हाँ</td>
+                    </tr>
+                    <tr>
+                        <td>No</td>
+                        <td>No</td>
+                        <td>இல்லை</td>
+                        <td>नहीं</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <h2>Social Impact</h2>
+        <div class="impact-grid">
+            <div class="impact-card">
+                <span class="impact-icon">🏥</span>
+                <h4>Inclusive Healthcare</h4>
+                <p>Promotes equal medical access for all</p>
+            </div>
+            <div class="impact-card">
+                <span class="impact-icon">💪</span>
+                <h4>Empowerment</h4>
+                <p>Empowers deaf and mute individuals</p>
+            </div>
+            <div class="impact-card">
+                <span class="impact-icon">🤝</span>
+                <h4>Better Trust</h4>
+                <p>Improves doctor-patient relationships</p>
+            </div>
+            <div class="impact-card">
+                <span class="impact-icon">⚡</span>
+                <h4>Faster Care</h4>
+                <p>Reduces treatment delays in emergencies</p>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

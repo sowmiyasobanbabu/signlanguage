@@ -1,0 +1,231 @@
+{% extends 'base.html' %}
+
+{% block title %}Translator - Sign Language Translator{% endblock %}
+
+{% block extra_head %}
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+{% endblock %}
+
+{% block content %}
+<div class="translator-container">
+    <div class="translator-header">
+        <h1>Real-Time Sign Language Translator</h1>
+        <div class="language-selector">
+            <label for="language">Output Language:</label>
+            <select id="language" class="language-dropdown">
+                <option value="en">English</option>
+                <option value="ta">Tamil (தமிழ்)</option>
+                <option value="hi">Hindi (हिंदी)</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="translator-main">
+        <div class="video-section">
+            <div class="video-container">
+                <video id="video" autoplay playsinline></video>
+                <canvas id="canvas"></canvas>
+                <div id="camera-status" class="camera-status">
+                    <span class="status-icon">📷</span>
+                    <span>Click "Start Camera" to begin</span>
+                </div>
+            </div>
+            <div class="video-controls">
+                <button id="startBtn" class="control-btn start-btn">
+                    <span class="btn-icon">▶️</span> Start Camera
+                </button>
+                <button id="stopBtn" class="control-btn stop-btn" disabled>
+                    <span class="btn-icon">⏹️</span> Stop Camera
+                </button>
+            </div>
+        </div>
+
+        <div class="output-section">
+            <div class="recognition-panel">
+                <h3>Patient Communication</h3>
+                <div id="recognition-output" class="output-box">
+                    <div class="placeholder-text">
+                        Show hand signs to the camera to communicate
+                    </div>
+                </div>
+                <div class="confidence-bar-container">
+                    <label>Recognition Confidence:</label>
+                    <div class="confidence-bar">
+                        <div id="confidence-fill" class="confidence-fill"></div>
+                    </div>
+                    <span id="confidence-text">0%</span>
+                </div>
+            </div>
+
+            <div class="history-panel">
+                <h3>Communication History</h3>
+                <div id="history-output" class="history-box"></div>
+                <button id="clearHistory" class="clear-btn">Clear History</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="doctor-response-section">
+        <h3>Doctor Response</h3>
+        <div class="response-controls">
+            <textarea id="doctorText" class="doctor-input" placeholder="Type your response to the patient..."></textarea>
+            <div class="response-buttons">
+                <button id="speakBtn" class="response-btn speak-btn">
+                    <span class="btn-icon">🔊</span> Speak Response
+                </button>
+                <button id="micBtn" class="response-btn mic-btn">
+                    <span class="btn-icon">🎤</span> Use Microphone
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="training-section">
+        <div class="training-header" id="training-header-btn">
+            <h3>Train Custom Gestures (Improve Accuracy)</h3>
+            <span id="training-toggle">+</span>
+        </div>
+        <div id="training-content" class="training-content" style="display: none;">
+            <p class="training-hint">Train the system with your own hand gestures for 100% accuracy. Start the camera, show a gesture, then click the corresponding button to record a sample.</p>
+            
+            <div class="training-status">
+                <span id="model-status" class="status-badge">Model: Not Trained</span>
+                <span id="sample-count">Total Samples: 0</span>
+            </div>
+
+            <div class="training-grid">
+                <button class="train-btn emergency" data-gesture="pain" disabled>
+                    <span class="gesture-name">Pain (Fist)</span>
+                    <span class="sample-count" id="count-pain">0</span>
+                </button>
+                <button class="train-btn emergency" data-gesture="help" disabled>
+                    <span class="gesture-name">Help (Open Palm)</span>
+                    <span class="sample-count" id="count-help">0</span>
+                </button>
+                <button class="train-btn emergency" data-gesture="head" disabled>
+                    <span class="gesture-name">Head Pain (Point Up)</span>
+                    <span class="sample-count" id="count-head">0</span>
+                </button>
+                <button class="train-btn" data-gesture="yes" disabled>
+                    <span class="gesture-name">Yes (Thumbs Up)</span>
+                    <span class="sample-count" id="count-yes">0</span>
+                </button>
+                <button class="train-btn" data-gesture="no" disabled>
+                    <span class="gesture-name">No (Thumbs Down)</span>
+                    <span class="sample-count" id="count-no">0</span>
+                </button>
+                <button class="train-btn" data-gesture="thank_you" disabled>
+                    <span class="gesture-name">Thank You (Peace)</span>
+                    <span class="sample-count" id="count-thank_you">0</span>
+                </button>
+            </div>
+
+            <div class="training-actions">
+                <button id="trainModelBtn" class="action-btn train-action" disabled>
+                    Train Model (min 10 samples, 2 gestures)
+                </button>
+                <button id="clearTrainingBtn" class="action-btn clear-action">
+                    Clear All Training Data
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="manual-selection-section">
+        <h3>Quick Select (100% Accurate)</h3>
+        <p class="manual-hint">Click any button below to communicate instantly with guaranteed accuracy</p>
+        <div class="manual-signs-grid">
+            <button class="manual-sign-btn emergency-btn" data-sign="pain" data-emergency="true">
+                <span class="btn-emoji">✊</span>
+                <span class="btn-label">Pain</span>
+            </button>
+            <button class="manual-sign-btn emergency-btn" data-sign="chest_pain" data-emergency="true">
+                <span class="btn-emoji">💔</span>
+                <span class="btn-label">Chest Pain</span>
+            </button>
+            <button class="manual-sign-btn emergency-btn" data-sign="breathing" data-emergency="true">
+                <span class="btn-emoji">😮‍💨</span>
+                <span class="btn-label">Breathing Difficulty</span>
+            </button>
+            <button class="manual-sign-btn emergency-btn" data-sign="help" data-emergency="true">
+                <span class="btn-emoji">🖐️</span>
+                <span class="btn-label">I Need Help</span>
+            </button>
+            <button class="manual-sign-btn emergency-btn" data-sign="head" data-emergency="true">
+                <span class="btn-emoji">🤕</span>
+                <span class="btn-label">Head Pain</span>
+            </button>
+            <button class="manual-sign-btn emergency-btn" data-sign="dizzy" data-emergency="true">
+                <span class="btn-emoji">😵</span>
+                <span class="btn-label">Feeling Dizzy</span>
+            </button>
+            <button class="manual-sign-btn emergency-btn" data-sign="stomach" data-emergency="true">
+                <span class="btn-emoji">🤢</span>
+                <span class="btn-label">Stomach Pain</span>
+            </button>
+            <button class="manual-sign-btn" data-sign="yes" data-emergency="false">
+                <span class="btn-emoji">👍</span>
+                <span class="btn-label">Yes</span>
+            </button>
+            <button class="manual-sign-btn" data-sign="no" data-emergency="false">
+                <span class="btn-emoji">👎</span>
+                <span class="btn-label">No</span>
+            </button>
+            <button class="manual-sign-btn" data-sign="water" data-emergency="false">
+                <span class="btn-emoji">💧</span>
+                <span class="btn-label">I Need Water</span>
+            </button>
+            <button class="manual-sign-btn" data-sign="medicine" data-emergency="false">
+                <span class="btn-emoji">💊</span>
+                <span class="btn-label">I Need Medicine</span>
+            </button>
+            <button class="manual-sign-btn" data-sign="thank_you" data-emergency="false">
+                <span class="btn-emoji">🙏</span>
+                <span class="btn-label">Thank You</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="quick-signs-section">
+        <h3>Hand Signs Reference (Camera Recognition)</h3>
+        <div class="quick-signs-grid">
+            <div class="sign-card emergency">
+                <span class="sign-gesture">✊</span>
+                <span class="sign-name">Pain</span>
+                <span class="sign-desc">Closed fist</span>
+            </div>
+            <div class="sign-card emergency">
+                <span class="sign-gesture">🖐️</span>
+                <span class="sign-name">Help</span>
+                <span class="sign-desc">Open palm</span>
+            </div>
+            <div class="sign-card emergency">
+                <span class="sign-gesture">☝️</span>
+                <span class="sign-name">Head Pain</span>
+                <span class="sign-desc">Point up</span>
+            </div>
+            <div class="sign-card">
+                <span class="sign-gesture">👍</span>
+                <span class="sign-name">Yes</span>
+                <span class="sign-desc">Thumbs up</span>
+            </div>
+            <div class="sign-card">
+                <span class="sign-gesture">👎</span>
+                <span class="sign-name">No</span>
+                <span class="sign-desc">Thumbs down</span>
+            </div>
+            <div class="sign-card">
+                <span class="sign-gesture">✌️</span>
+                <span class="sign-name">Thank You</span>
+                <span class="sign-desc">Peace sign</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/static/js/translator.js"></script>
+{% endblock %}

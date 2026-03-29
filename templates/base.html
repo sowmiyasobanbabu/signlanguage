@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Sign Language Translator{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+    <link rel="stylesheet" href="/static/css/style.css">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo-icon">🤟</span>
+            <span class="brand-text">Emergency Sign Translator</span>
+        </div>
+        <div class="nav-links">
+            <a href="{% url 'home' %}" class="nav-link">Home</a>
+            <a href="{% url 'translator' %}" class="nav-link">Translator</a>
+            <a href="{% url 'about' %}" class="nav-link">About</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>Assistive Sign Language Translator for Emergency Care</p>
+        <p class="footer-subtitle">AI-Based Real-Time Communication System</p>
+    </footer>
+
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>
